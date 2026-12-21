@@ -1,0 +1,32 @@
+:root {
+  --kshetra-paper: #faf9f6;
+  --kshetra-white: #ffffff;
+  --kshetra-mist: #f1f3f5;
+  --kshetra-navy: #0f172a;
+  --kshetra-ink: #111827;
+  --kshetra-secondary: #4b5563;
+  --kshetra-muted: #626b78;
+  --kshetra-indigo: #1e3a8a;
+  --kshetra-teal: #0f766e;
+  --kshetra-amber: #92400e;
+  --kshetra-line: #d7dce2;
+  --kshetra-serif: "Source Serif 4", Georgia, serif;
+  --kshetra-sans: "IBM Plex Sans", Arial, sans-serif;
+}
+
+/* Semantic tokens keep component styling stable as the palette evolves. */
+@theme inline {
+  --color-paper: var(--kshetra-paper);
+  --color-surface: var(--kshetra-white);
+  --color-mist: var(--kshetra-mist);
+  --color-navy: var(--kshetra-navy);
+  --color-ink: var(--kshetra-ink);
+  --color-secondary: var(--kshetra-secondary);
+  --color-muted: var(--kshetra-muted);
+  --color-indigo: var(--kshetra-indigo);
+  --color-teal: var(--kshetra-teal);
+  --color-ochre: var(--kshetra-amber);
+  --color-line: var(--kshetra-line);
+  --font-serif: var(--kshetra-serif);
+  --font-sans: var(--kshetra-sans);
+}

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background: var(--kshetra-paper);
+  color: var(--kshetra-ink);
+  font-family: var(--kshetra-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #dce8f8;
+  color: var(--kshetra-navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--kshetra-amber);
+  outline-offset: 3px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
