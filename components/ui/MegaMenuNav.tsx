@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 const menuGroups = [
   {
@@ -42,8 +45,24 @@ const menuGroups = [
 ];
 
 export default function MegaMenuNav() {
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const closeMenusOnOutsidePointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+
+      headerRef.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((details) => {
+        if (!details.contains(target)) details.open = false;
+      });
+    };
+
+    document.addEventListener("pointerdown", closeMenusOnOutsidePointer);
+    return () => document.removeEventListener("pointerdown", closeMenusOnOutsidePointer);
+  }, []);
+
   return (
-    <header className="relative z-30 border-b border-line bg-paper">
+    <header ref={headerRef} className="relative z-30 border-b border-line bg-paper">
       <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-5 lg:px-10">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Kshetra Consulting home">
           <span className="grid size-10 place-items-center border border-indigo font-serif text-2xl leading-none text-indigo">K</span>
@@ -55,7 +74,7 @@ export default function MegaMenuNav() {
 
         <nav aria-label="Main navigation" className="ml-auto hidden items-center gap-1 lg:flex">
           {menuGroups.map((group) => (
-            <details className="group relative" key={group.label}>
+            <details className="group relative" key={group.label} name="desktop-navigation">
               <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm px-4 py-3 text-sm font-medium text-secondary hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ochre [&::-webkit-details-marker]:hidden">
                 {group.label}
                 <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
